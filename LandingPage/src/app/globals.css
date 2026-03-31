@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg: #050608;
+  --bg-raised: #0a0d12;
+  --bg-card: #0e1219;
+  --bg-card-hover: #141a24;
+  --surface: #1a2030;
+  --text: #dfe6f0;
+  --text-2: #a3b1c6;
+  --text-3: #7082a0;
+  --accent: #00ffa3;
+  --accent-2: #00dd8a;
+  --accent-dim: rgba(0, 255, 163, 0.08);
+  --accent-border: rgba(0, 255, 163, 0.18);
+  --red: #ff3d5a;
+  --red-dim: rgba(255, 61, 90, 0.1);
+  --orange: #ff8a3d;
+  --orange-dim: rgba(255, 138, 61, 0.1);
+  --yellow: #ffd03d;
+  --yellow-dim: rgba(255, 208, 61, 0.1);
+  --blue: #3d8aff;
+  --border: rgba(255, 255, 255, 0.05);
+  --glow: 0 0 60px rgba(0, 255, 163, 0.12), 0 0 120px rgba(0, 255, 163, 0.04);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+::selection {
+  background: rgba(0, 255, 163, 0.25);
+  color: #fff;
+}
+
+/* ===== SHADER CANVAS ===== */
+#shader-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== GLITCH OVERLAY ===== */
+.glitch-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 163, 0.015) 2px,
+    rgba(0, 255, 163, 0.015) 4px
+  );
+}
+
+/* ===== GLITCH TEXT ===== */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--accent);
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.glitch-text::before {
+  color: var(--red);
+  animation: glitch-1 4s infinite linear;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+}
+.glitch-text::after {
+  color: var(--blue);
+  animation: glitch-2 4s infinite linear;
+  clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0%,
+  92%,
+  100% {
+    transform: translate(0);
+  }
+  93% {
+    transform: translate(-3px, 1px);
+  }
+  94% {
+    transform: translate(3px, -1px);
+  }
+  95% {
+    transform: translate(-2px, 0);
+  }
+  96% {
+    transform: translate(0);
+  }
+}
+@keyframes glitch-2 {
+  0%,
+  94%,
+  100% {
+    transform: translate(0);
+  }
+  95% {
+    transform: translate(4px, 1px);
+  }
+  96% {
+    transform: translate(-3px, -1px);
+  }
+  97% {
+    transform: translate(2px, 0);
+  }
+  98% {
+    transform: translate(0);
+  }
+}
+
+/* ===== PULSE DOT ===== */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ===== SCROLL HINT ===== */
+.scroll-hint .line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2.5s ease infinite;
+}
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  30% {
+    opacity: 1;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  31% {
+    transform-origin: bottom;
+  }
+  60% {
+    opacity: 0;
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ===== PR MOCK BORDER GRADIENT ===== */
+.pr-mock {
+  position: relative;
+}
+.pr-mock::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 15px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-border),
+    transparent 40%,
+    transparent 60%,
+    var(--accent-border)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== SCORE BAR ===== */
+.score-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--red);
+  width: 0%;
+  transition: width 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ===== FEAT CARD TOP GLOW ===== */
+.feat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feat-card:hover::after {
+  opacity: 1;
+}
+
+/* ===== FLIP CARDS ===== */
+.flip-container {
+  perspective: 1000px;
+}
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.flip-container:hover .flip-card {
+  transform: rotateY(180deg);
+}
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+.flip-front {
+  background: var(--bg-card);
+}
+.flip-back {
+  background: var(--bg-card-hover);
+  transform: rotateY(180deg);
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 2rem;
+}
+.flip-front::before,
+.flip-back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+/* Tier colors */
+.tier-pass .flip-front::before,
+.tier-pass .flip-back::before {
+  background: var(--accent);
+}
+.tier-review .flip-front::before,
+.tier-review .flip-back::before {
+  background: var(--yellow);
+}
+.tier-flag .flip-front::before,
+.tier-flag .flip-back::before {
+  background: var(--orange);
+}
+.tier-hold .flip-front::before,
+.tier-hold .flip-back::before {
+  background: var(--red);
+}
+
+.tier-pass .flip-front {
+  box-shadow: inset 0 0 40px rgba(0, 255, 163, 0.03);
+}
+.tier-review .flip-front {
+  box-shadow: inset 0 0 40px rgba(255, 208, 61, 0.03);
+}
+.tier-flag .flip-front {
+  box-shadow: inset 0 0 40px rgba(255, 138, 61, 0.03);
+}
+.tier-hold .flip-front {
+  box-shadow: inset 0 0 40px rgba(255, 61, 90, 0.03);
+}
+
+/* ===== PAIN SECTION DIVIDER ===== */
+.pain-divider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+}
+
+/* ===== FAQ ===== */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s;
+}
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding-top: 0.8rem;
+}
+.faq-item.open .faq-tog {
+  transform: rotate(45deg);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+
+/* ===== ANIM CLASSES ===== */
+.rv {
+  opacity: 0;
+  transform: translateY(35px);
+}
+.rv-l {
+  opacity: 0;
+  transform: translateX(-35px);
+}
+.rv-r {
+  opacity: 0;
+  transform: translateX(35px);
+}
+.rv-s {
+  opacity: 0;
+  transform: scale(0.93);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav-links-desktop {
+    display: none !important;
+  }
+  .feat-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .tiers-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .pricing-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .gate-inner {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+}
+@media (max-width: 600px) {
+  .feat-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .tiers-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .pricing-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .flip-container {
+    height: 420px !important;
+  }
+}

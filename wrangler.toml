@@ -1,0 +1,15 @@
+name = "slopshield"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Turso D1-compatible SQLite
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "slopshield"
+# database_id = "<your-database-id>"
+
+[env.dev]
+vars = { ENVIRONMENT = "development" }

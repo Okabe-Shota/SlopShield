@@ -1,0 +1,11 @@
+# GitHub App credentials
+GITHUB_APP_ID=
+GITHUB_PRIVATE_KEY=
+GITHUB_WEBHOOK_SECRET=
+
+# Turso database
+TURSO_DATABASE_URL=
+TURSO_AUTH_TOKEN=
+
+# Anthropic API (Phase 2 - Layer 2 context analysis)
+# ANTHROPIC_API_KEY=

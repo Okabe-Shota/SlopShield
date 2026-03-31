@@ -1,0 +1,26 @@
+# SlopShield configuration for this repository (dogfooding)
+version: 1
+
+analysis:
+  static: true
+  context: true
+  trust: false
+
+actions:
+  auto_approve_threshold: 85
+  flag_threshold: 40
+  hold_threshold: 20
+  on_flag: "comment+label"
+  on_hold: "comment+label"
+  block_merge: false
+
+exclude:
+  users: ["dependabot", "renovate"]
+  paths: []
+  labels: ["skip-slopshield"]
+
+rules:
+  require_linked_issue: false
+  require_tests_for_code_changes: true
+  max_files_changed: 50
+  require_description_min_length: 50

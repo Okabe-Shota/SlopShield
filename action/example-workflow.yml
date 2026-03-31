@@ -1,0 +1,21 @@
+# .github/workflows/slopshield.yml
+name: SlopShield Quality Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      checks: write
+      contents: read
+      issues: write
+    steps:
+      - uses: slopshield/action@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: enable Layer 2 context analysis
+          # deepseek-api-key: ${{ secrets.DEEPSEEK_API_KEY }}

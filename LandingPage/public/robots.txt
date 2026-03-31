@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://okabe-shota.github.io/SlopShield/sitemap.xml

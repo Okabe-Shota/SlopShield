@@ -1,0 +1,35 @@
+{
+  "name": "slopshield",
+  "version": "0.1.0",
+  "description": "Quality gate for OSS contributions — built for the AI slop era",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:smee": "smee --url $SMEE_URL --path /webhook --port 8787",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "biome check .",
+    "format": "biome format --write .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "drizzle-orm": "^0.38.0",
+    "hono": "^4.7.0",
+    "octokit": "^4.1.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@cloudflare/vitest-pool-workers": "^0.8.0",
+    "@cloudflare/workers-types": "^4.20250313.0",
+    "drizzle-kit": "^0.30.0",
+    "smee-client": "^5.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0",
+    "wrangler": "^4.0.0"
+  },
+  "license": "MIT"
+}

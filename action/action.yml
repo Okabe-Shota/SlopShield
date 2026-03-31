@@ -1,0 +1,37 @@
+name: "SlopShield"
+description: "Quality gate for OSS contributions — built for the AI slop era"
+author: "SlopShield"
+
+inputs:
+  github-token:
+    description: "GitHub token with PR read/write permissions"
+    required: true
+    default: "${{ github.token }}"
+  deepseek-api-key:
+    description: "DeepSeek API key for Layer 2 context analysis (optional)"
+    required: false
+  anthropic-api-key:
+    description: "Anthropic API key for Layer 2 context analysis (optional)"
+    required: false
+  llm-provider:
+    description: "Preferred LLM provider: deepseek or anthropic"
+    required: false
+    default: "deepseek"
+  config-path:
+    description: "Path to .slopshield.yml config file"
+    required: false
+    default: ".slopshield.yml"
+
+outputs:
+  score:
+    description: "Quality score (0-100)"
+  tier:
+    description: "Quality tier (auto-approve, review, flag, hold)"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
+
+branding:
+  icon: "shield"
+  color: "orange"
