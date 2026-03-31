@@ -358,9 +358,9 @@ export default function LandingPage() {
           <NavLink href="#tiers">Tiers</NavLink>
           <NavLink href="#pricing">Pricing</NavLink>
           <NavLink href="#faq">FAQ</NavLink>
-          <NavLink href="#">GitHub</NavLink>
+          <NavLink href="https://github.com/Okabe-Shota/SlopShield">GitHub</NavLink>
           <a
-            href="#"
+            href="https://github.com/apps/slopshield"
             className="bg-[var(--accent)] text-[var(--bg)] px-5 py-2 rounded-[7px] font-bold text-[0.95rem] tracking-tight transition-all duration-300 hover:shadow-[var(--glow)] hover:-translate-y-0.5 no-underline"
           >
             Install Free
@@ -394,7 +394,7 @@ export default function LandingPage() {
           </p>
           <div className="hero-actions flex gap-4 justify-center flex-wrap mb-12">
             <a
-              href="#"
+              href="https://github.com/apps/slopshield"
               className="inline-flex items-center gap-2.5 bg-[var(--accent)] text-[var(--bg)] py-3.5 px-8 rounded-[10px] font-bold text-[1.1rem] no-underline transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[var(--glow)]"
             >
               <svg
@@ -1017,7 +1017,7 @@ export default function LandingPage() {
             Start with Patrol. Upgrade when you need surgical precision.
           </p>
           <a
-            href="#"
+            href="https://github.com/apps/slopshield"
             className="inline-flex items-center gap-2.5 bg-[var(--accent)] text-[var(--bg)] py-4 px-10 rounded-[10px] font-bold text-[1.2rem] no-underline transition-all duration-300 hover:-translate-y-[3px] hover:shadow-[var(--glow)] relative z-2"
           >
             Install SlopShield &mdash; Free
@@ -1028,13 +1028,18 @@ export default function LandingPage() {
       {/* ===== FOOTER ===== */}
       <footer className="relative z-2 py-12 px-8 border-t border-[var(--border)] text-center">
         <div className="flex justify-center gap-8 mb-5">
-          {["GitHub", "Documentation", "Self-hosting", "Changelog"].map((link) => (
+          {[
+            { label: "GitHub", href: "https://github.com/Okabe-Shota/SlopShield" },
+            { label: "Documentation", href: "https://github.com/Okabe-Shota/SlopShield/blob/main/README.md" },
+            { label: "Self-hosting", href: "https://github.com/Okabe-Shota/SlopShield/blob/main/docs/SELF-HOST.md" },
+            { label: "Install", href: "https://github.com/apps/slopshield" },
+          ].map((link) => (
             <a
-              key={link}
-              href="#"
+              key={link.label}
+              href={link.href}
               className="text-[var(--text-3)] no-underline text-[0.95rem] transition-colors duration-300 hover:text-[var(--text-2)]"
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
