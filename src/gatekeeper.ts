@@ -14,7 +14,7 @@ export function makeGatekeeperDecision(
 		return { action: "skip", reason: "Trusted contributor" };
 	}
 
-	if (report.tier === "auto-approve" || report.tier === "review") {
+	if (report.tier === "pass" || report.tier === "review") {
 		return { action: "pass", reason: "Quality gate passed" };
 	}
 
@@ -82,7 +82,7 @@ export async function postGatekeeperComment(
 ): Promise<void> {
 	let body: string;
 
-	if (report.tier === "auto-approve" || report.tier === "review") {
+	if (report.tier === "pass" || report.tier === "review") {
 		body = `## SlopShield Quality Gate Passed ✅
 
 Your PR has been marked as ready for review.

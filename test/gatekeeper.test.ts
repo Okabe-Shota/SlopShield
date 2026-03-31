@@ -34,7 +34,7 @@ describe("makeGatekeeperDecision", () => {
 	});
 
 	it("passes high-score PR with trust 0", () => {
-		const report = makeReport({ score: 90, tier: "auto-approve" });
+		const report = makeReport({ score: 90, tier: "pass" });
 		const result = makeGatekeeperDecision(report, config, 0);
 		expect(result).toEqual({ action: "pass", reason: "Quality gate passed" });
 	});
@@ -123,7 +123,7 @@ describe("postGatekeeperComment", () => {
 
 	it("posts pass comment on re-evaluation that passes", async () => {
 		const octokit = mockOctokit();
-		const report = makeReport({ score: 75, tier: "auto-approve" });
+		const report = makeReport({ score: 75, tier: "pass" });
 
 		await postGatekeeperComment(octokit, "owner", "repo", 1, report, true);
 

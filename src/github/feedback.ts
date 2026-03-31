@@ -9,21 +9,21 @@ import type {
 } from "../types";
 
 const TIER_LABELS: Record<Tier, string> = {
-	"auto-approve": "slopshield:pass",
+	pass: "slopshield:pass",
 	review: "slopshield:review",
 	flag: "slopshield:flag",
 	hold: "slopshield:hold",
 };
 
 const TIER_DISPLAY: Record<Tier, { icon: string; label: string }> = {
-	"auto-approve": { icon: "\u2705", label: "Pass" },
+	pass: { icon: "\u2705", label: "Pass" },
 	review: { icon: "\uD83D\uDFE1", label: "Review" },
 	flag: { icon: "\uD83D\uDFE0", label: "Flag" },
 	hold: { icon: "\uD83D\uDD34", label: "Hold" },
 };
 
 const TIER_CONCLUSIONS: Record<Tier, "success" | "neutral" | "failure"> = {
-	"auto-approve": "success",
+	pass: "success",
 	review: "success",
 	flag: "neutral",
 	hold: "failure",
@@ -97,10 +97,10 @@ function buildComment(report: QualityReport, installationId?: number): string {
   const timeSaved = tier === "hold" || tier === "flag" ? "~30 min" : "~15 min";
 
   let maintainerSummary: string;
-  if (tier === "auto-approve") {
+  if (tier === "pass") {
     maintainerSummary = report.trustLevel !== undefined && report.trustLevel >= 2
-      ? "Trusted contributor with quality changes. Safe to merge with minimal review."
-      : "High-quality contribution. Standard review should be sufficient.";
+      ? "Trusted contributor with quality changes. Review recommended before merging."
+      : "High-quality contribution. Standard review recommended.";
   } else if (tier === "review") {
     maintainerSummary = "Decent contribution that needs normal review attention. Check the suggestions below.";
   } else if (tier === "flag") {

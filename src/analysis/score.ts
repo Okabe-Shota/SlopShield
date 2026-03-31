@@ -55,7 +55,7 @@ export function calculateStaticScore(
 }
 
 function determineTier(score: number, config: SlopShieldConfig): Tier {
-  if (score >= config.actions.auto_approve_threshold) return "auto-approve";
+  if (score >= config.actions.auto_approve_threshold) return "pass";
   if (score >= config.actions.flag_threshold) return "review";
   if (score >= config.actions.hold_threshold) return "flag";
   return "hold";

@@ -49,11 +49,11 @@ function makeConfig(overrides: Partial<SlopShieldConfig["actions"]> = {}): SlopS
 
 describe("synthesizeScore", () => {
   describe("with default thresholds", () => {
-    it("assigns auto-approve tier for high scores", () => {
+    it("assigns pass tier for high scores", () => {
       const highScore = 85;
       const result = synthesizeScore(highScore, DEFAULT_CONFIG);
 
-      expect(result.tier).toBe("auto-approve");
+      expect(result.tier).toBe("pass");
       expect(result.score).toBe(85);
     });
 
@@ -83,12 +83,12 @@ describe("synthesizeScore", () => {
   });
 
   describe("with boundary values", () => {
-    it("assigns auto-approve at exact threshold", () => {
+    it("assigns pass at exact threshold", () => {
       const result = synthesizeScore(DEFAULT_CONFIG.actions.auto_approve_threshold, DEFAULT_CONFIG);
-      expect(result.tier).toBe("auto-approve");
+      expect(result.tier).toBe("pass");
     });
 
-    it("assigns review just below auto-approve threshold", () => {
+    it("assigns review just below pass threshold", () => {
       const result = synthesizeScore(DEFAULT_CONFIG.actions.auto_approve_threshold - 1, DEFAULT_CONFIG);
       expect(result.tier).toBe("review");
     });
@@ -120,11 +120,11 @@ describe("synthesizeScore", () => {
   });
 
   describe("with custom thresholds", () => {
-    it("uses custom auto-approve threshold", () => {
+    it("uses custom pass threshold", () => {
       const config = makeConfig({ auto_approve_threshold: 70 });
 
       const result = synthesizeScore(72, config);
-      expect(result.tier).toBe("auto-approve");
+      expect(result.tier).toBe("pass");
     });
 
     it("uses custom flag threshold", () => {
@@ -150,7 +150,7 @@ describe("synthesizeScore", () => {
         hold_threshold: 30,
       });
 
-      expect(synthesizeScore(95, config).tier).toBe("auto-approve");
+      expect(synthesizeScore(95, config).tier).toBe("pass");
       expect(synthesizeScore(75, config).tier).toBe("review");
       expect(synthesizeScore(45, config).tier).toBe("flag");
       expect(synthesizeScore(15, config).tier).toBe("hold");
@@ -163,7 +163,7 @@ describe("synthesizeScore", () => {
 // ---------------------------------------------------------------------------
 
 describe("calculateStaticScore + synthesizeScore integration", () => {
-  it("excellent signals produce auto-approve", () => {
+  it("excellent signals produce pass", () => {
     const signals = makeSignals({
       hasDescription: true,
       descriptionLength: 300,
@@ -176,7 +176,7 @@ describe("calculateStaticScore + synthesizeScore integration", () => {
     const score = calculateStaticScore(signals);
     const result = synthesizeScore(score, DEFAULT_CONFIG);
 
-    expect(result.tier).toBe("auto-approve");
+    expect(result.tier).toBe("pass");
   });
 
   it("poor signals produce flag or hold", () => {

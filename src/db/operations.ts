@@ -70,7 +70,7 @@ export async function updateMetrics(
       total_prs: 1,
       flagged_prs: tier === "flag" ? 1 : 0,
       held_prs: tier === "hold" ? 1 : 0,
-      auto_approved_prs: tier === "auto-approve" ? 1 : 0,
+      auto_approved_prs: tier === "pass" ? 1 : 0,
       avg_score: score,
     }).onConflictDoUpdate({
       target: [metrics.repo_full_name, metrics.period],
@@ -78,7 +78,7 @@ export async function updateMetrics(
         total_prs: sql`${metrics.total_prs} + 1`,
         flagged_prs: tier === "flag" ? sql`${metrics.flagged_prs} + 1` : metrics.flagged_prs,
         held_prs: tier === "hold" ? sql`${metrics.held_prs} + 1` : metrics.held_prs,
-        auto_approved_prs: tier === "auto-approve" ? sql`${metrics.auto_approved_prs} + 1` : metrics.auto_approved_prs,
+        auto_approved_prs: tier === "pass" ? sql`${metrics.auto_approved_prs} + 1` : metrics.auto_approved_prs,
         avg_score: sql`(${metrics.avg_score} * ${metrics.total_prs} + ${score}) / (${metrics.total_prs} + 1)`,
       },
     });

@@ -1,7 +1,7 @@
 import type { NotificationPayload, SlopShieldConfig, Tier } from "./types";
 
 const TIER_COLORS: Record<Tier, { slack: string; discord: number }> = {
-	"auto-approve": { slack: "#0e8a16", discord: 0x0e8a16 },
+	pass: { slack: "#0e8a16", discord: 0x0e8a16 },
 	review: { slack: "#fbca04", discord: 0xfbca04 },
 	flag: { slack: "#e68a00", discord: 0xe68a00 },
 	hold: { slack: "#d73a4a", discord: 0xd73a4a },
@@ -12,7 +12,7 @@ export async function sendSlackNotification(
 	payload: NotificationPayload,
 ): Promise<void> {
 	const color = TIER_COLORS[payload.tier]?.slack ?? "#888888";
-	const tierLabel = payload.tier === "auto-approve" ? "Pass" : payload.tier.charAt(0).toUpperCase() + payload.tier.slice(1);
+	const tierLabel = payload.tier.charAt(0).toUpperCase() + payload.tier.slice(1);
 
 	const body = {
 		attachments: [
@@ -65,7 +65,7 @@ export async function sendDiscordNotification(
 	payload: NotificationPayload,
 ): Promise<void> {
 	const color = TIER_COLORS[payload.tier]?.discord ?? 0x888888;
-	const tierLabel = payload.tier === "auto-approve" ? "Pass" : payload.tier.charAt(0).toUpperCase() + payload.tier.slice(1);
+	const tierLabel = payload.tier.charAt(0).toUpperCase() + payload.tier.slice(1);
 
 	const body = {
 		embeds: [

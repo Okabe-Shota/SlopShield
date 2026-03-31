@@ -56,7 +56,7 @@ export interface ContextAnalysis {
 }
 
 /** Tier classification based on quality score */
-export type Tier = "auto-approve" | "review" | "flag" | "hold";
+export type Tier = "pass" | "review" | "flag" | "hold";
 
 /** Final quality assessment result with optional Layer 2 */
 export interface QualityReport {
