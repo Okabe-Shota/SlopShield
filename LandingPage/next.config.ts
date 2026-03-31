@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: "/SlopShield",
   images: {
     unoptimized: true,
   },

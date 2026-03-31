@@ -3,6 +3,7 @@ import { Manrope, JetBrains_Mono, Noto_Sans_JP, Dela_Gothic_One } from "next/fon
 import "./globals.css";
 
 const SITE_URL = "https://okabe-shota.github.io/SlopShield";
+const BASE_PATH = "/SlopShield";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -138,7 +139,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${jetbrainsMono.variable} ${notoSansJP.variable} ${delaGothicOne.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href={`${BASE_PATH}/favicon.svg`} type="image/svg+xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
